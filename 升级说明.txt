@@ -1,0 +1,6 @@
+Service Tools V38
+基于个人 Service Report V37（2026-11-17），非同事版。
+先备份原仓库和服务报告数据。将本包三个文件上传到原 GitHub Pages 仓库根目录，替换 index.html 和 service-worker.js，新增 spare_parts.html。保留原 assets、icons、manifest.webmanifest 等其他文件，不要删除。
+同一域名下原服务报告 localStorage 键保持不变；备件使用独立键。首次联网打开 index.html 更新缓存，再打开备件页面。
+备件 PDF 使用系统打印，Excel 页眉页脚为公司文字，PDF 页脚复用原图。原报告页眉图含专用标题，因此备件页使用公司文字标识。
+未进行真实 iPhone/Excel/PWA 设备测试；先在备份仓库试用。

@@ -1527,8 +1527,10 @@
       .customer-signature-entry { border-color: transparent !important; background: transparent !important; }
     }
   </style>
+<style>.service-module-nav{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 12px;background:#fff;border-bottom:1px solid #ddd;font:600 14px -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}.service-module-nav a{flex:1;max-width:240px;text-align:center;padding:12px 8px;border-radius:8px;text-decoration:none;color:#333;background:#eef0f2}.service-module-nav a[aria-current="page"]{background:#c91d23;color:#fff}@media print{.service-module-nav{display:none!important}}</style>
 </head>
 <body>
+<nav class="service-module-nav" aria-label="功能菜单"><a href="./index.html" aria-current="page">Service Report · 服务报告</a><a href="./spare_parts.html" >Spare Parts · 备件清单</a></nav>
   <div class="toolbar" role="toolbar" aria-label="报告工具栏">
     <button type="button" id="exportPdf">打印页面</button>
     <button class="secondary" type="button" id="addWeekRow">添加工作日</button>
@@ -1538,7 +1540,7 @@
     <button class="secondary" type="button" id="importBackup">导入备份</button>
     <button class="secondary" type="button" id="clearLocalData">清除缓存信息</button>
     <input id="importBackupFile" type="file" accept="application/json,.json" hidden>
-    <span class="private-badge" id="offlineBadge">PRIVATE · LOCAL · V37</span>
+    <span class="private-badge" id="offlineBadge">PRIVATE · LOCAL · V38</span>
     <div class="toolbar-note"><span id="locationStatus">报告会自动保存在当前设备；首次安装完成后可关闭电脑并离线使用。</span></div>
   </div>
 
@@ -4679,7 +4681,7 @@
       setTimeout(() => locateAddress({ quiet: true, force: true }).catch(() => {}), 450);
 
       const isCodespacesDev = location.hostname.endsWith('.app.github.dev');
-      const APP_BUILD = 'V37';
+      const APP_BUILD = 'V38' ;
       const APP_BUILD_KEY = 'service-report-app-build';
 
       async function refreshAppCacheForNewBuild() {
@@ -4725,11 +4727,11 @@
         });
       } else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js?v=37', { updateViaCache: 'none' })
+          navigator.serviceWorker.register('./service-worker.js?v=38', { updateViaCache: 'none' })
             .then(() => navigator.serviceWorker.ready)
-            .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · V37'; })
+            .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · V38'; })
             .catch(() => {
-              offlineBadge.textContent = 'GITHUB · HTTPS · CACHE ERROR · V37';
+              offlineBadge.textContent = 'GITHUB · HTTPS · CACHE ERROR · V38';
               locationStatus.textContent = '离线缓存暂未启用；报告填写和签字功能仍可正常使用。';
             });
         });
